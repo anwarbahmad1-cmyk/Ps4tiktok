@@ -19,7 +19,7 @@ final class SampleHandler: RPBroadcastSampleHandler {
         Task {
             try? await conn.connect(rtmpURL)
             str.videoSettings.bitRate = 4_000_000
-            str.videoSettings.videoSize = .init(width: 720, height: 1280)
+            str.videoSettings.frameSize = .init(width: 720, height: 1280)
             try? await str.publish(streamKey)
         }
     }
