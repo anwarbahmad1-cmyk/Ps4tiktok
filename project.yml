@@ -1,0 +1,34 @@
+name: Ps4TikTok
+options:
+  bundleIdPrefix: com.warbahmad1cmyk
+  deploymentTarget: { iOS: "16.0" }
+packages:
+  HaishinKit:
+    url: https://github.com/HaishinKit/HaishinKit.swift
+    from: 2.0.0
+targets:
+  Ps4TikTok:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    dependencies:
+      - package: HaishinKit
+      - target: BroadcastExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.warbahmad1cmyk.ps4tiktok
+        INFOPLIST_FILE: Sources/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast]
+    dependencies:
+      - package: HaishinKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.warbahmad1cmyk.ps4tiktok.broadcast
+        INFOPLIST_FILE: Broadcast/Info.plist
+schemes:
+  Ps4TikTok:
+    build: { targets: { Ps4TikTok: all } }
