@@ -1,0 +1,20 @@
+name: build-ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project Ps4TikTok.xcodeproj -scheme Ps4TikTok \
+            -sdk iphoneos -configuration Release \
+            -archivePath $RUNNER_TEMP/app.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - run: |
+          mkdir -p $RUNNER_TEMP/Payload
+          cp -R "$RUNNER_TEMP/app.xcarchive/Products/Applications/Ps4TikTok.app" $RUNNER_TEMP/Payload/
+          cd $RUNNER_TEMP && zip -r app.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: unsigned-ipa, path: "${{ runner.temp }}/app.ipa" }
