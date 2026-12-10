@@ -5,7 +5,7 @@ options:
 packages:
   HaishinKit:
     url: https://github.com/HaishinKit/HaishinKit.swift
-    from: 2.0.0
+    exactVersion: 2.1.2
 targets:
   Ps4TikTok:
     type: application
@@ -13,6 +13,7 @@ targets:
     sources: [Sources]
     dependencies:
       - package: HaishinKit
+        product: HaishinKit
       - target: BroadcastExtension
     settings:
       base:
@@ -25,6 +26,7 @@ targets:
     sources: [Broadcast]
     dependencies:
       - package: HaishinKit
+        product: HaishinKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.warbahmad1cmyk.ps4tiktok.broadcast
